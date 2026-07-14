@@ -1,6 +1,6 @@
-# [Project name]
+# Amazon Seller Profit Optimizer
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A live profitability and pricing decision tool for Amazon Australia sellers — enter product cost and pricing details and instantly see fees, profit, margin, ROI and pricing recommendations.
 
 ## Run & Operate
 
@@ -22,15 +22,16 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/profit-optimizer/` — the app itself: `index.html`, `src/style.css`, `src/script.js`, `public/data/categories.json` (Amazon AU referral fee tiers by category).
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The Profit Optimizer is intentionally plain HTML/CSS/vanilla JS (no React/Vue/Angular), per explicit user requirement. It runs inside the shared react-vite artifact scaffold purely as a static bundler/dev-server host — the scaffold's React files were removed and are not used.
+- No backend/database is used for this app — all calculations are client-side and category fee data is static JSON, never hardcoded in JS.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Amazon Seller Profit Optimizer** — lets Amazon Australia sellers enter category, price and costs and instantly see referral/advertising/affiliate/fulfilment fees, net profit, margin, ROI, break-even price, a business health score with recommendations, and a target-margin pricing table.
 
 ## User preferences
 

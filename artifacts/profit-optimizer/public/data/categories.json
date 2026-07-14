@@ -1,0 +1,61 @@
+[
+  {
+    "id": "baby",
+    "name": "Baby Products",
+    "tiers": [
+      { "upTo": 20, "rate": 0.08 },
+      { "upTo": null, "rate": 0.11 }
+    ]
+  },
+  {
+    "id": "beauty",
+    "name": "Beauty, Health & Personal Care",
+    "tiers": [
+      { "upTo": 20, "rate": 0.08 },
+      { "upTo": null, "rate": 0.13 }
+    ]
+  },
+  {
+    "id": "clothing",
+    "name": "Clothing & Accessories",
+    "tiers": [
+      { "upTo": 20, "rate": 0.10 },
+      { "upTo": null, "rate": 0.13 }
+    ]
+  },
+  {
+    "id": "electronics",
+    "name": "Consumer Electronics",
+    "tiers": [
+      { "upTo": null, "rate": 0.08 }
+    ]
+  },
+  {
+    "id": "electronics-accessories",
+    "name": "Electronics Accessories",
+    "tiers": [
+      { "upTo": null, "rate": 0.135 }
+    ]
+  },
+  {
+    "id": "toys",
+    "name": "Toys & Games",
+    "tiers": [
+      { "upTo": null, "rate": 0.12 }
+    ]
+  },
+  {
+    "id": "home-kitchen",
+    "name": "Home & Kitchen",
+    "tiers": [
+      { "upTo": null, "rate": 0.13 }
+    ]
+  },
+  {
+    "id": "home-appliances",
+    "name": "Home & Kitchen Appliances",
+    "tiers": [
+      { "upTo": null, "rate": 0.08 }
+    ]
+  }
+]

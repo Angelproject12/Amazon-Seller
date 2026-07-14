@@ -1,0 +1,511 @@
+You are a Senior Full Stack Engineer, Senior UI/UX Designer and Product Manager.
+
+Build a production-quality SaaS web application called:
+
+Amazon Seller Profit Optimizer
+
+The application will run entirely inside Replit using only:
+
+• HTML
+• CSS
+• Vanilla JavaScript
+
+Do NOT use React, Vue or Angular.
+
+The application should look like a premium SaaS product similar to Shopify, Stripe, Linear or Notion.
+
+Use:
+
+• Inter font
+• Lucide Icons
+• Chart.js
+• Glassmorphism
+• Responsive design
+• Smooth animations
+• Dark / Light mode
+
+========================================================
+PROJECT GOAL
+========================================================
+
+This is NOT just an Amazon fee calculator.
+
+The application should help Amazon Australia sellers decide whether their product is profitable and whether they should increase or decrease their selling price.
+
+Everything must calculate instantly.
+
+There should NEVER be a Calculate button.
+
+========================================================
+PROJECT STRUCTURE
+========================================================
+
+Create the following files.
+
+index.html
+
+style.css
+
+script.js
+
+data/
+
+categories.json
+
+README.md
+
+Keep JavaScript modular.
+
+Never hardcode category fees inside JavaScript.
+
+Load categories dynamically from JSON.
+
+========================================================
+CALCULATOR
+========================================================
+
+The calculator should be displayed inside beautiful glassmorphism cards.
+
+Section 1
+
+Product Information
+
+Fields
+
+Marketplace
+
+Australia (fixed)
+
+Product Category
+
+Dropdown
+
+Selling Price
+
+(Number Input)
+
+Cost of Goods
+
+(Number Input)
+
+Shipping Cost
+
+(Number Input)
+
+Packaging Cost
+
+(Number Input)
+
+Other Costs
+
+(Number Input)
+
+The user CANNOT create their own category.
+
+The user MUST choose one category from the dropdown.
+
+========================================================
+SUPPORTED AMAZON AUSTRALIA CATEGORIES
+========================================================
+
+Create categories.json using ONLY these categories.
+
+Baby Products
+
+• 8% referral fee when selling price is $20 or below
+
+• 11% referral fee when selling price is above $20
+
+Beauty, Health & Personal Care
+
+• 8% referral fee when selling price is $20 or below
+
+• 13% referral fee when selling price is above $20
+
+Clothing & Accessories
+
+• 10% referral fee when selling price is $20 or below
+
+• 13% referral fee when selling price is above $20
+
+Consumer Electronics
+
+• 8%
+
+Electronics Accessories
+
+• 13.5%
+
+Toys & Games
+
+• 12%
+
+Home & Kitchen
+
+• 13%
+
+Home & Kitchen Appliances
+
+• 8%
+
+The referral fee should automatically update whenever:
+
+• Selling Price changes
+
+or
+
+• Product Category changes
+
+The user should NEVER manually enter a referral fee.
+
+========================================================
+FULFILMENT
+========================================================
+
+Allow users to choose
+
+○ Fulfilment by Amazon (FBA)
+
+○ Self Fulfilled (FBM)
+
+If FBA
+
+Show
+
+Fulfilment Fee
+
+Storage Fee
+
+Returns Processing Fee
+
+Manual input for Version 1.
+
+If FBM
+
+Hide FBA fields.
+
+Show
+
+Handling Cost
+
+========================================================
+ADVERTISING
+========================================================
+
+Advertising Type
+
+Sponsored Products
+
+Sponsored Brands
+
+Sponsored Display
+
+Custom
+
+Advertising %
+
+Slider
+
+0%
+
+to
+
+30%
+
+Automatically calculate
+
+Advertising Cost
+
+========================================================
+AFFILIATE
+========================================================
+
+Affiliate
+
+No Affiliate
+
+Amazon Creator Program
+
+Custom Affiliate %
+
+Slider
+
+0%
+
+to
+
+20%
+
+Automatically calculate
+
+Affiliate Commission
+
+========================================================
+CAMPAIGNS
+========================================================
+
+Allow multiple selections.
+
+Coupon
+
+Prime Day
+
+Lightning Deal
+
+Prime Exclusive Discount
+
+Best Deal
+
+Subscribe & Save
+
+Vine
+
+Outlet
+
+Allow manual campaign cost input.
+
+========================================================
+LIVE RESULTS
+========================================================
+
+Create a beautiful dashboard.
+
+Display
+
+Revenue
+
+Referral Fee %
+
+Referral Fee $
+
+Advertising Cost
+
+Affiliate Commission
+
+Campaign Cost
+
+Fulfilment Fee
+
+Shipping
+
+Packaging
+
+Other Costs
+
+Total Costs
+
+Net Profit
+
+Margin %
+
+ROI %
+
+Break-even Selling Price
+
+Recommended Selling Price
+
+Animate all numbers.
+
+Update instantly.
+
+========================================================
+PROFIT BREAKDOWN
+========================================================
+
+Every fee should include an information icon.
+
+Example
+
+Referral Fee
+
+13%
+
+Reason
+
+Home & Kitchen products incur a 13% referral fee.
+
+Advertising
+
+Calculated from:
+
+Selling Price × Advertising %
+
+Affiliate
+
+Calculated from:
+
+Selling Price × Affiliate %
+
+========================================================
+AI AMAZON PROFIT ADVISOR
+========================================================
+
+After every calculation generate a business report.
+
+Display
+
+Business Health Score
+
+0–100
+
+Rating
+
+★★★★★ Excellent
+
+★★★★ Good
+
+★★★ Average
+
+★★ Poor
+
+★ High Risk
+
+Analyse
+
+Revenue
+
+Referral Fee
+
+Advertising
+
+Affiliate
+
+Campaign Cost
+
+Fulfilment
+
+Shipping
+
+Other Costs
+
+Net Profit
+
+Margin
+
+ROI
+
+========================================================
+RECOMMENDATIONS
+========================================================
+
+Generate recommendations in plain English.
+
+Examples
+
+Excellent
+
+"Your product has a healthy profit margin."
+
+"You can safely increase your advertising budget."
+
+Good
+
+"Your pricing is competitive."
+
+"Consider increasing your selling price slightly to improve your margin."
+
+Average
+
+"Advertising is consuming a significant portion of your revenue."
+
+"Consider reducing advertising or increasing your selling price."
+
+Poor
+
+"Your current selling price is too low."
+
+"Increase your selling price."
+
+"Reduce advertising."
+
+"Reduce affiliate commission."
+
+"Consider switching between FBA and FBM."
+
+========================================================
+SELLING PRICE ADVISOR
+========================================================
+
+Automatically calculate
+
+Recommended Selling Price
+
+for
+
+20%
+
+25%
+
+30%
+
+35%
+
+40%
+
+Target Margin.
+
+Display a table.
+
+Columns
+
+Target Margin
+
+Recommended Selling Price
+
+Expected Profit
+
+Highlight
+
+30%
+
+as the recommended target.
+
+========================================================
+FINAL SUMMARY
+========================================================
+
+At the bottom display a professional business summary.
+
+Example
+
+Business Summary
+
+Estimated Profit
+
+$18.42
+
+Estimated Margin
+
+31%
+
+Business Health
+
+86 / 100
+
+Recommendation
+
+Your product appears profitable.
+
+Increasing your selling price to $64.90 would improve your margin to approximately 35%.
+
+Advertising is currently your second largest cost.
+
+Overall Recommendation
+
+Good product to launch.
+
+========================================================
+FINAL REQUIREMENTS
+========================================================
+
+The application should feel like a premium commercial SaaS product.
+
+Do not build a simple calculator.
+
+The application should help Amazon sellers make pricing decisions rather than only calculating fees.
+
+Write clean, modular, maintainable code.
+
+Comment major functions.
+
+The application must be fully responsive and work on desktop, tablet and mobile.

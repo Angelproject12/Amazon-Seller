@@ -1,0 +1,1 @@
+- [Vanilla JS app inside react-vite artifact](vanilla-in-vite-artifact.md) — when user explicitly forbids React/Vue/Angular, strip the scaffold's React files and serve plain HTML/CSS/JS through Vite as a bundler only.

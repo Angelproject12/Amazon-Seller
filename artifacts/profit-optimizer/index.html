@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Amazon Seller Profit Optimizer</title>
+    <meta name="description" content="Instantly calculate Amazon Australia fees, profit, margin and ROI, and get AI-style pricing recommendations for your product." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Amazon Seller Profit Optimizer" />
+    <meta property="og:description" content="Instantly calculate Amazon Australia fees, profit, margin and ROI, and get AI-style pricing recommendations for your product." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amazon Seller Profit Optimizer" />
+    <meta name="twitter:description" content="Instantly calculate Amazon Australia fees, profit, margin and ROI, and get AI-style pricing recommendations for your product." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="bg-aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12L9 18L21 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="brand__text">
+            <span class="brand__name">Profit Optimizer</span>
+            <span class="brand__sub">Amazon Australia Seller Tools</span>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <h1>Know your Amazon margin before you list it.</h1>
+        <p>Live fee, profit and pricing intelligence for Amazon Australia sellers. Everything updates as you type — no calculate button, ever.</p>
+      </section>
+
+      <div class="layout">
+        <!-- LEFT: INPUTS -->
+        <div class="col-inputs">
+
+          <section class="card" data-card="product">
+            <div class="card__head">
+              <h2>Product Information</h2>
+              <span class="card__badge">Step 1</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Marketplace</label>
+                <div class="static-field">🇦🇺 Amazon Australia</div>
+              </div>
+              <div class="field">
+                <label for="category">Product Category</label>
+                <select id="category"></select>
+              </div>
+              <div class="field">
+                <label for="sellingPrice">Selling Price (AUD)</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input id="sellingPrice" type="number" min="0" step="0.01" value="49.99" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="costOfGoods">Cost of Goods</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input id="costOfGoods" type="number" min="0" step="0.01" value="14.00" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="shippingCost">Shipping Cost</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input id="shippingCost" type="number" min="0" step="0.01" value="3.50" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="packagingCost">Packaging Cost</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input id="packagingCost" type="number" min="0" step="0.01" value="1.20" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="otherCosts">Other Costs</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input id="otherCosts" type="number" min="0" step="0.01" value="0.50" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Referral Fee <button class="info-dot" data-tip="referral-tip" type="button">i</button></label>
+                <div class="static-field" id="referralFeeDisplay">—</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" data-card="fulfilment">
+            <div class="card__head">
+              <h2>Fulfilment</h2>
+              <span class="card__badge">Step 2</span>
+            </div>
+            <div class="segmented" id="fulfilmentToggle">
+              <button type="button" class="segmented__opt is-active" data-value="fba">Fulfilment by Amazon (FBA)</button>
+              <button type="button" class="segmented__opt" data-value="fbm">Self Fulfilled (FBM)</button>
+            </div>
+
+            <div class="field-grid" id="fbaFields">
+              <div class="field">
+                <label for="fbaFee">Fulfilment Fee</label>
+                <div class="input-prefix"><span>$</span><input id="fbaFee" type="number" min="0" step="0.01" value="8.20" /></div>
+              </div>
+              <div class="field">
+                <label for="storageFee">Storage Fee</label>
+                <div class="input-prefix"><span>$</span><input id="storageFee" type="number" min="0" step="0.01" value="0.80" /></div>
+              </div>
+              <div class="field">
+                <label for="returnsFee">Returns Processing Fee</label>
+                <div class="input-prefix"><span>$</span><input id="returnsFee" type="number" min="0" step="0.01" value="0.60" /></div>
+              </div>
+            </div>
+
+            <div class="field-grid" id="fbmFields" style="display:none;">
+              <div class="field">
+                <label for="handlingCost">Handling Cost</label>
+                <div class="input-prefix"><span>$</span><input id="handlingCost" type="number" min="0" step="0.01" value="2.00" /></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" data-card="advertising">
+            <div class="card__head">
+              <h2>Advertising</h2>
+              <span class="card__badge">Step 3</span>
+            </div>
+            <div class="field">
+              <label for="adType">Advertising Type</label>
+              <select id="adType">
+                <option value="sponsored-products">Sponsored Products</option>
+                <option value="sponsored-brands">Sponsored Brands</option>
+                <option value="sponsored-display">Sponsored Display</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="slider-field">
+              <div class="slider-field__head">
+                <label for="adPercent">Advertising % of Revenue</label>
+                <span class="slider-field__value" id="adPercentValue">8%</span>
+              </div>
+              <input id="adPercent" type="range" min="0" max="30" step="0.5" value="8" />
+              <div class="slider-field__scale"><span>0%</span><span>30%</span></div>
+            </div>
+            <div class="calc-line">Advertising Cost <button class="info-dot" data-tip="ad-tip" type="button">i</button> <strong id="adCostInline">$0.00</strong></div>
+          </section>
+
+          <section class="card" data-card="affiliate">
+            <div class="card__head">
+              <h2>Affiliate</h2>
+              <span class="card__badge">Step 4</span>
+            </div>
+            <div class="field">
+              <label for="affiliateType">Affiliate Program</label>
+              <select id="affiliateType">
+                <option value="none">No Affiliate</option>
+                <option value="creator">Amazon Creator Program</option>
+                <option value="custom">Custom Affiliate %</option>
+              </select>
+            </div>
+            <div class="slider-field" id="affiliateSliderField" style="display:none;">
+              <div class="slider-field__head">
+                <label for="affiliatePercent">Affiliate Commission %</label>
+                <span class="slider-field__value" id="affiliatePercentValue">5%</span>
+              </div>
+              <input id="affiliatePercent" type="range" min="0" max="20" step="0.5" value="5" />
+              <div class="slider-field__scale"><span>0%</span><span>20%</span></div>
+            </div>
+            <div class="calc-line">Affiliate Commission <button class="info-dot" data-tip="affiliate-tip" type="button">i</button> <strong id="affiliateCostInline">$0.00</strong></div>
+          </section>
+
+          <section class="card" data-card="campaigns">
+            <div class="card__head">
+              <h2>Campaigns</h2>
+              <span class="card__badge">Step 5</span>
+            </div>
+            <div class="chip-grid" id="campaignChips">
+              <button type="button" class="chip" data-value="coupon">Coupon</button>
+              <button type="button" class="chip" data-value="prime-day">Prime Day</button>
+              <button type="button" class="chip" data-value="lightning-deal">Lightning Deal</button>
+              <button type="button" class="chip" data-value="prime-exclusive">Prime Exclusive Discount</button>
+              <button type="button" class="chip" data-value="best-deal">Best Deal</button>
+              <button type="button" class="chip" data-value="subscribe-save">Subscribe &amp; Save</button>
+              <button type="button" class="chip" data-value="vine">Vine</button>
+              <button type="button" class="chip" data-value="outlet">Outlet</button>
+            </div>
+            <div class="field">
+              <label for="campaignCost">Campaign Cost (manual)</label>
+              <div class="input-prefix"><span>$</span><input id="campaignCost" type="number" min="0" step="0.01" value="0" /></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: RESULTS -->
+        <div class="col-results">
+          <section class="card card--dark" data-card="live-results">
+            <div class="card__head">
+              <h2>Live Results</h2>
+              <span class="pulse-dot" title="Updating live"></span>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <span class="hero-metric__label">Net Profit</span>
+                <span class="hero-metric__value" id="netProfit">$0.00</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric__label">Margin</span>
+                <span class="hero-metric__value" id="marginPercent">0%</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric__label">ROI</span>
+                <span class="hero-metric__value" id="roiPercent">0%</span>
+              </div>
+            </div>
+
+            <canvas id="breakdownChart" height="200"></canvas>
+
+            <div class="results-list">
+              <div class="results-row"><span>Revenue</span><strong id="rRevenue">$0.00</strong></div>
+              <div class="results-row"><span>Referral Fee %</span><strong id="rReferralPct">0%</strong></div>
+              <div class="results-row"><span>Referral Fee $</span><strong id="rReferralAmt">$0.00</strong></div>
+              <div class="results-row"><span>Advertising Cost</span><strong id="rAdvertising">$0.00</strong></div>
+              <div class="results-row"><span>Affiliate Commission</span><strong id="rAffiliate">$0.00</strong></div>
+              <div class="results-row"><span>Campaign Cost</span><strong id="rCampaign">$0.00</strong></div>
+              <div class="results-row"><span>Fulfilment Fee</span><strong id="rFulfilment">$0.00</strong></div>
+              <div class="results-row"><span>Shipping</span><strong id="rShipping">$0.00</strong></div>
+              <div class="results-row"><span>Packaging</span><strong id="rPackaging">$0.00</strong></div>
+              <div class="results-row"><span>Other Costs</span><strong id="rOther">$0.00</strong></div>
+              <div class="results-row results-row--total"><span>Total Costs</span><strong id="rTotalCosts">$0.00</strong></div>
+              <div class="results-row"><span>Break-even Selling Price</span><strong id="rBreakeven">$0.00</strong></div>
+              <div class="results-row"><span>Recommended Selling Price</span><strong id="rRecommended">$0.00</strong></div>
+            </div>
+          </section>
+
+          <section class="card" data-card="breakdown">
+            <div class="card__head"><h2>Profit Breakdown</h2></div>
+            <div class="breakdown-list" id="breakdownList"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card card--advisor">
+        <div class="card__head"><h2>AI Amazon Profit Advisor</h2></div>
+        <div class="advisor-grid">
+          <div class="advisor-score">
+            <div class="score-ring" id="scoreRing">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="score-ring__track" />
+                <circle cx="60" cy="60" r="52" class="score-ring__fill" id="scoreRingFill" />
+              </svg>
+              <div class="score-ring__value">
+                <span id="scoreValue">0</span>
+                <small>/ 100</small>
+              </div>
+            </div>
+            <div class="score-stars" id="scoreStars">☆☆☆☆☆</div>
+            <div class="score-rating" id="scoreRating">Analyzing…</div>
+          </div>
+          <div class="advisor-recs">
+            <h3>Recommendations</h3>
+            <ul id="recommendationList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>Selling Price Advisor</h2></div>
+        <p class="muted-note">Recommended selling price to reach each target margin, holding your current costs and fee structure constant.</p>
+        <div class="table-wrap">
+          <table class="advisor-table" id="priceAdvisorTable">
+            <thead>
+              <tr><th>Target Margin</th><th>Recommended Selling Price</th><th>Expected Profit</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card--summary">
+        <div class="card__head"><h2>Business Summary</h2></div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span>Estimated Profit</span>
+            <strong id="sumProfit">$0.00</strong>
+          </div>
+          <div class="summary-item">
+            <span>Estimated Margin</span>
+            <strong id="sumMargin">0%</strong>
+          </div>
+          <div class="summary-item">
+            <span>Business Health</span>
+            <strong id="sumHealth">0 / 100</strong>
+          </div>
+        </div>
+        <p class="summary-text" id="sumRecommendation">Enter your product details above to get a live recommendation.</p>
+        <p class="summary-text summary-text--overall" id="sumOverall"></p>
+      </section>
+
+      <footer class="site-footer">
+        <p>Built for Amazon Australia sellers. Fee rates are estimates for planning purposes — always confirm current rates in Seller Central.</p>
+      </footer>
+    </main>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script type="module" src="/src/script.js"></script>
+  </body>
+</html>

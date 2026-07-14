@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Amazon Seller Profit Optimizer"
+version = "1.0.0"
+id = "artifacts/profit-optimizer"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21403
+
+[services.development]
+run = "pnpm --filter @workspace/profit-optimizer run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/profit-optimizer", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/profit-optimizer/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21403"
+BASE_PATH = "/"
