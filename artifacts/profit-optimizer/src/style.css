@@ -192,6 +192,20 @@ html.dark #icon-moon {
   margin: 0 0 10px;
 }
 
+.hero__tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
 .hero p {
   color: var(--ink-500);
   font-size: 15.5px;
